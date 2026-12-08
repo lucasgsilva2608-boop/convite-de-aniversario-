@@ -1,0 +1,333 @@
+/*
+  ARQUIVO 2 DE 3: style.css
+  Aqui fica o VISUAL: cores, fontes, espaçamentos e responsividade.
+  Ele é ligado ao HTML pela linha <link rel="stylesheet" href="style.css">.
+  Cada bloco abaixo usa o nome de uma "class" criada no index.html.
+*/
+
+/* ==========================================================
+   1. VARIÁVEIS
+   Mudou uma cor aqui? Muda no site inteiro.
+   ========================================================== */
+:root {
+  --cor-fundo: #E9EEEA;          /* verde-acinzentado bem suave */
+  --cor-papel: #FAFBF9;          /* "folha" do convite */
+  --cor-texto: #25332F;          /* texto principal */
+  --cor-texto-suave: #5C6B66;    /* textos secundários */
+  --cor-destaque: #4D6B5F;       /* botões e ícones */
+  --cor-destaque-escuro: #3A544A;/* botão ao passar o mouse */
+  --cor-linha: #D3DCD6;          /* bordas discretas */
+  --cor-versiculo: #DFE8E2;      /* fundo da área do versículo */
+
+  --fonte-titulo: "Cormorant Garamond", Georgia, serif;
+  --fonte-texto: "Jost", "Segoe UI", Arial, sans-serif;
+}
+
+/* ==========================================================
+   2. CONFIGURAÇÕES GERAIS
+   ========================================================== */
+
+/* box-sizing: o padding passa a ficar DENTRO da largura do elemento */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  /* Fundo discreto: uma luz suave no topo */
+  background:
+    radial-gradient(circle at 50% 0%, #F6F9F7 0%, transparent 60%),
+    var(--cor-fundo);
+}
+
+h1, h2, p, blockquote, figure, address {
+  margin: 0;
+}
+
+/* Garante que elementos com o atributo "hidden" realmente sumam,
+   mesmo quando uma classe define "display" para eles */
+[hidden] {
+  display: none !important;
+}
+
+address {
+  font-style: normal; /* o navegador deixa <address> em itálico por padrão */
+}
+
+/* ==========================================================
+   3. BOTÕES (usados na abertura e no convite)
+   ========================================================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border: 1.5px solid var(--cor-destaque);
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button--primary {
+  background-color: var(--cor-destaque);
+  color: #FFFFFF;
+}
+
+.button--primary:hover {
+  background-color: var(--cor-destaque-escuro);
+  border-color: var(--cor-destaque-escuro);
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: var(--cor-destaque);
+}
+
+.button--secondary:hover {
+  background-color: var(--cor-versiculo);
+}
+
+/* Contorno visível para quem navega pelo teclado (acessibilidade) */
+.button:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+.button__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ==========================================================
+   4. ÍCONES (traço fino, estilo discreto)
+   ========================================================== */
+.button__icon,
+.details__icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================
+   5. TELA DE ABERTURA
+   ========================================================== */
+.intro {
+  position: fixed;   /* cobre a tela inteira, por cima do convite */
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, #F6F9F7 0%, transparent 60%),
+    var(--cor-fundo);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Classe adicionada pelo JavaScript para fazer a tela sumir suavemente */
+.intro--closing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.intro__small-text {
+  color: var(--cor-texto-suave);
+  letter-spacing: 0.04em;
+}
+
+.intro__title {
+  margin-bottom: 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 3.2rem;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+/* ==========================================================
+   6. CONVITE
+   ========================================================== */
+.invitation {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+/* Animação ÚNICA: o convite aparece suavemente ao ser aberto */
+.invitation--visible {
+  animation: appear 0.8s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.invitation__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.invitation__header:focus {
+  outline: none; /* o foco aqui é só para leitores de tela */
+}
+
+.invitation__small-text {
+  color: var(--cor-texto-suave);
+}
+
+.invitation__name {
+  font-family: var(--fonte-titulo);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* ----- Informações (data, horário, local) ----- */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem 1.5rem;
+  background-color: var(--cor-papel);
+  border: 1px solid var(--cor-linha);
+  border-radius: 16px;
+}
+
+.details__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.details__icon {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: 0.2rem;
+  color: var(--cor-destaque);
+}
+
+.details__label {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.details__value {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* ----- Versículo (área de destaque) ----- */
+.verse {
+  margin-top: 2rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: var(--cor-versiculo);
+  border-radius: 16px;
+}
+
+.verse__text {
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.verse__reference {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--cor-destaque);
+  font-weight: 500;
+}
+
+/* ----- Botões do convite ----- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.invitation__footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================
+   7. TELAS MAIORES (computador)
+   Estas regras só valem quando a tela tem 600px ou mais.
+   ========================================================== */
+@media (min-width: 600px) {
+  .intro__title {
+    font-size: 4rem;
+  }
+
+  .invitation {
+    padding-top: 4.5rem;
+  }
+
+  .invitation__name {
+    font-size: 5.5rem;
+  }
+
+  .details {
+    padding: 2rem;
+  }
+
+  .verse {
+    padding: 2.5rem 2rem;
+  }
+
+  .verse__text {
+    font-size: 1.75rem;
+  }
+
+  /* No computador, os botões ficam lado a lado */
+  .actions {
+    flex-direction: row;
+  }
+}
+
+/* ==========================================================
+   8. ACESSIBILIDADE
+   Se a pessoa configurou o aparelho para reduzir movimento,
+   removemos as animações.
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .invitation--visible,
+  .button {
+    animation: none;
+    transition: none;
+  }
+}

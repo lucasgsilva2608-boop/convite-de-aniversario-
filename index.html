@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  ARQUIVO 1 DE 3: index.html
+  Aqui fica a ESTRUTURA e o TEXTO do convite (o "esqueleto").
+  - O visual (cores, fontes, espaçamentos) está no arquivo style.css
+  - O comportamento (abrir o convite ao clicar) está no arquivo script.js
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Faz a página se ajustar à largura do celular. Sem esta linha, o layout fica minúsculo no telefone. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Convite de Aniversário • Lucas</title>
+  <meta name="description" content="Você está convidado para o aniversário do Lucas, sábado, 19 de dezembro de 2026, às 18h.">
+  <meta name="theme-color" content="#E9EEEA">
+
+  <!-- Prévia do link quando for compartilhado no WhatsApp -->
+  <meta property="og:title" content="Convite de Aniversário • Lucas">
+  <meta property="og:description" content="Sábado, 19 de dezembro de 2026, às 18h. Confirme sua presença!">
+  <meta property="og:type" content="website">
+
+  <!-- Fontes do Google (precisa de internet). Se não carregarem, o navegador usa fontes padrão parecidas. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- CONEXÃO COM O CSS: aplica o visual a esta página -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Se o JavaScript estiver desligado, esconde a tela de abertura para o convite continuar visível -->
+  <noscript>
+    <style>
+      .intro { display: none; }
+      .invitation[hidden] { display: block !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+  <!-- ========== TELA DE ABERTURA ==========
+       É a primeira coisa que a pessoa vê. Ao clicar no botão,
+       o script.js faz esta tela sumir e mostra o convite. -->
+  <section class="intro" id="intro">
+    <div class="intro__content">
+      <p class="intro__small-text">Você está convidado</p>
+      <h1 class="intro__title">Aniversário<br>do Lucas</h1>
+      <button class="button button--primary" id="open-button" type="button">
+        Abrir convite
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== CONVITE ==========
+       O atributo "hidden" mantém o convite escondido até o clique. -->
+  <main class="invitation" id="invitation" hidden>
+
+    <!-- tabindex="-1" permite que o script coloque o foco aqui (ajuda leitores de tela) -->
+    <header class="invitation__header" id="invitation-title" tabindex="-1">
+      <p class="invitation__small-text">Você está convidado para o aniversário do</p>
+      <h2 class="invitation__name">Lucas</h2>
+    </header>
+
+    <!-- ----- Informações: data, horário e local ----- -->
+    <section class="details" aria-label="Informações do evento">
+
+      <div class="details__item">
+        <!-- Ícone de calendário (SVG desenhado direto no código, não precisa de biblioteca) -->
+        <svg class="details__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+          <path d="M3.5 10h17M8 3v4M16 3v4"></path>
+        </svg>
+        <div>
+          <p class="details__label">Data</p>
+          <p class="details__value">Sábado, 19 de dezembro de 2026</p>
+        </div>
+      </div>
+
+      <div class="details__item">
+        <!-- Ícone de relógio -->
+        <svg class="details__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 7.5V12l3 2"></path>
+        </svg>
+        <div>
+          <p class="details__label">Horário</p>
+          <p class="details__value">18h00</p>
+        </div>
+      </div>
+
+      <div class="details__item">
+        <!-- Ícone de localização -->
+        <svg class="details__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+          <circle cx="12" cy="10" r="2.4"></circle>
+        </svg>
+        <div>
+          <p class="details__label">Local</p>
+          <address class="details__value">
+            R. José Benevides da Silveira, 451<br>
+            Letícia, Belo Horizonte - MG<br>
+            31750-510
+          </address>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ----- Versículo em destaque ----- -->
+    <figure class="verse">
+      <blockquote class="verse__text">
+        “Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as fontes da vida.”
+      </blockquote>
+      <figcaption class="verse__reference">— Provérbios 4:23</figcaption>
+    </figure>
+
+    <!-- ----- Botões de ação -----
+         Cada botão é um link (<a>) estilizado como botão.
+         target="_blank" abre em nova aba.
+         rel="noopener noreferrer" é uma boa prática de segurança para links externos. -->
+    <section class="actions" aria-label="Ações">
+
+      <!-- WhatsApp:
+           - https://wa.me/ é o endereço oficial para abrir conversas
+           - 5531971791949 = 55 (Brasil) + 31 (DDD) + 971791949 (número)
+           - ?text= define a mensagem já escrita (os espaços viram %20) -->
+      <a class="button button--primary"
+         id="whatsapp-button"
+         href="https://wa.me/5531971791949?text=Ol%C3%A1%2C%20Lucas!%20Confirmo%20minha%20presen%C3%A7a%20no%20seu%20anivers%C3%A1rio%2C%20dia%2019%2F12%20%C3%A0s%2018h.%20Meu%20nome%20%C3%A9%3A%20"
+         target="_blank" rel="noopener noreferrer">
+        <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11.5a8 8 0 0 1-11.9 7L4 19.5l1.1-4A8 8 0 1 1 20 11.5z"></path>
+          <path d="M9.2 8.8c.2 2.2 2.4 4.4 4.7 5 .6-.1 1.2-.6 1.3-1.2l-1.4-.9-.8.5c-.8-.3-1.6-1.1-1.9-1.9l.5-.8-.9-1.4c-.6.1-1.1.7-1.5 1.1z"></path>
+        </svg>
+        Confirmar presença
+      </a>
+
+      <!-- Google Maps:
+           - api=1&query= abre o Maps pesquisando o endereço
+           - O endereço precisa estar "codificado" (espaços = %20, vírgulas = %2C) -->
+      <a class="button button--secondary"
+         id="maps-button"
+         href="https://www.google.com/maps/search/?api=1&query=R.%20Jos%C3%A9%20Benevides%20da%20Silveira%2C%20451%20-%20Let%C3%ADcia%2C%20Belo%20Horizonte%20-%20MG%2C%2031750-510"
+         target="_blank" rel="noopener noreferrer">
+        <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+          <circle cx="12" cy="10" r="2.4"></circle>
+        </svg>
+        Ver no mapa
+      </a>
+
+    </section>
+
+    <footer class="invitation__footer">
+      <p>Convite de Lucas Silva Soares</p>
+    </footer>
+
+  </main>
+
+  <!-- CONEXÃO COM O JAVASCRIPT: fica no final do body para carregar
+       depois que todo o HTML acima já existe na página. -->
+  <script src="script.js"></script>
+</body>
+</html>
